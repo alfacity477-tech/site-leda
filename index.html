@@ -81,7 +81,7 @@ section.blk .sub{color:var(--mute);margin-bottom:28px;max-width:58ch}
 .empty{grid-column:1/-1;color:var(--mute);padding:12px 0}
 .note{margin-top:18px;font-size:.92rem;color:var(--mute)}
 
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid var(--vinho)}
+.prices{max-width:640px;border-top:2px solid var(--vinho)}
 .price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line)}
 .price:nth-child(odd){margin-right:0}
 .price h3{font-size:1.15rem}.price small{display:block;color:var(--mute);font-size:.88rem;font-family:Figtree,sans-serif}
@@ -132,7 +132,7 @@ footer h2{color:#fff;font-size:1.5rem;margin-bottom:6px}
 
   <section class="blk" id="precos">
     <h2>Serviços e valores</h2>
-    <p class="sub">Valores de referência. Alterações de design podem ter acréscimo.</p>
+    <p class="sub">Valores de referência. Os preços podem variar conforme o trabalho.</p>
     <div class="prices" id="prices"></div>
   </section>
 </main>
@@ -149,7 +149,7 @@ footer h2{color:#fff;font-size:1.5rem;margin-bottom:6px}
 const CFG = {
   nome: 'Leda Maria Manicure',
   local: 'Rolim de Moura, Rondônia',
-  whats: '5569984185180',          // DDI+DDD+número, só dígitos
+  whats: '5569900000000',          // DDI+DDD+número, só dígitos
   ini: '08:00', fim: '18:00', passo: 30, domingo: false, dias: 14,
   servicos: [
     {n:'Mão', p:35, d:60}, {n:'Pé', p:35, d:60}, {n:'Mão e pé', p:65, d:120},
@@ -167,7 +167,8 @@ const ds = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+S
 const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
 const tm = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
 const tt = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
-const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+const fmtD = m => { const h = Math.floor(m/60), r = m % 60; return h ? (r ? h+'h'+String(r).padStart(2,'0') : h+'h') : r+'min'; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wa = txt => 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(txt);
 const fmtDia = s => { const d = pd(s); return WDL[d.getDay()] + ', ' + d.getDate() + ' de ' + MES[d.getMonth()]; };
@@ -246,7 +247,7 @@ function baixarIcs(){
 /* ---------- horários livres ---------- */
 let svc = CFG.servicos[0], dia = null, diasLista = [];
 function montaServicos(){
-  $('svcPick').innerHTML = CFG.servicos.map((s,i) => `<button class="chip" data-i="${i}" aria-pressed="${s===svc}">${esc(s.n)}<small>${s.d>=60 ? (s.d/60).toString().replace('.',',')+'h' : s.d+'min'}</small></button>`).join('');
+  $('svcPick').innerHTML = CFG.servicos.map((s,i) => `<button class="chip" data-i="${i}" aria-pressed="${s===svc}">${esc(s.n)}<small>${fmtD(s.d)}</small></button>`).join('');
   $('svcPick').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; svc = CFG.servicos[+b.dataset.i]; montaServicos(); mostraSlots(); };
 }
 function montaDias(){
@@ -273,13 +274,23 @@ async function mostraSlots(){
 }
 
 /* ---------- início ---------- */
-$('prices').innerHTML = CFG.servicos.map(s => `<div class="price"><div><h3>${esc(s.n)}</h3><small>${s.d>=60 ? Math.floor(s.d/60)+'h'+(s.d%60 ? String(s.d%60).padStart(2,'0') : '') : s.d+'min'}</small></div><b>${brl(s.p)}</b></div>`).join('');
+function montaPrecos(){
+  $('prices').innerHTML = CFG.servicos.map(s => `<div class="price"><div><h3>${esc(s.n)}</h3><small>${fmtD(s.d)}</small></div><b>${brl(s.p)}</b></div>`).join('');
+}
+async function carregaServicos(){
+  if (!db) return;
+  try {
+    const d = await db.collection('site').doc('servicos').get();
+    const l = d.exists ? (d.data().lista || []).filter(x => x && x.n && +x.d > 0) : [];
+    if (l.length) { CFG.servicos = l.map(x => ({n:String(x.n), p:+x.p || 0, d:+x.d})); svc = CFG.servicos[0]; }
+  } catch (e) {}
+}
 $('loc').textContent = CFG.local;
 $('hrs').textContent = 'Atendimento de segunda a sábado, das ' + CFG.ini.replace(':','h') + ' às ' + CFG.fim.replace(':','h');
 const oi = wa('Oi Leda! Vim pelo site.');
 $('waTop').href = $('waFoot').href = oi; $('waTop').target = $('waFoot').target = '_blank';
 const q = new URLSearchParams(location.search).get('c');
-(async () => { await initData(); montaServicos(); montaDias(); mostraSlots(); if (q) { $('code').value = q; $('find').requestSubmit(); } })();
+(async () => { await initData(); await carregaServicos(); montaPrecos(); montaServicos(); montaDias(); mostraSlots(); if (q) { $('code').value = q; $('find').requestSubmit(); } })();
 </script>
 </body>
 </html>
