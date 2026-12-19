@@ -45,7 +45,7 @@ form.find input:focus{border-color:var(--rosa);outline:none}
 .ticket.live{transform:none}
 .tk-top{padding:24px 26px 20px;background:var(--rosa);color:#fff}
 .tk-top small{display:block;opacity:.85;font-size:.88rem;margin-bottom:4px}
-.tk-top .big{font-family:"Young Serif",serif;font-size:2.1rem;line-height:1.1}
+.tk-top .big{font-family:Figtree,sans-serif;font-weight:700;font-size:1.9rem;line-height:1.15}
 .tk-cut{position:relative;border-top:2px dashed var(--line);margin:0 18px}
 .tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--blush)}
 .tk-cut::before{left:-30px}.tk-cut::after{right:-30px}
@@ -72,7 +72,7 @@ section.blk .sub{color:var(--mute);margin-bottom:28px;max-width:58ch}
 .days{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px;scrollbar-width:thin}
 .day{flex:0 0 auto;min-width:74px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink)}
 .day span{display:block;font-size:.8rem;color:var(--mute)}
-.day b{font-size:1.35rem;font-family:"Young Serif",serif;font-weight:400}
+.day b{font-size:1.35rem;font-family:Figtree,sans-serif;font-weight:700}
 .day[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa);color:#fff}
 .day[aria-pressed=true] span{color:#fbd6e4}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;min-height:60px}
@@ -149,13 +149,13 @@ footer h2{color:#fff;font-size:1.5rem;margin-bottom:6px}
 const CFG = {
   nome: 'Leda Maria Manicure',
   local: 'Rolim de Moura, Rondônia',
-  whats: '5569900000000',          // DDI+DDD+número, só dígitos
+  whats: '5569984185180',          // DDI+DDD+número, só dígitos
   ini: '08:00', fim: '18:00', passo: 30, domingo: false, dias: 14,
   servicos: [
     {n:'Mão', p:35, d:60}, {n:'Pé', p:35, d:60}, {n:'Mão e pé', p:65, d:120},
     {n:'Gel', p:80, d:90}, {n:'Alongamento', p:120, d:150}
   ],
-  firebase: null   // cole aqui o firebaseConfig do seu projeto: {apiKey:'...', projectId:'...', appId:'...'}
+  firebase: {apiKey:'AIzaSyCMM-2c1GvRs9VYNGz62u2odLyrwnRJE2g', authDomain:'salao-leda.firebaseapp.com', projectId:'salao-leda', appId:'1:397770792745:web:412b5f1196ec93cd57e138'}
 };
 /* ============================================= */
 
