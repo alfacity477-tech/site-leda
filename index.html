@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leda Maria Manicure | Consulte seu horário</title>
+<meta name="description" content="Consulte seu horário marcado e veja os horários livres do salão Leda Maria Manicure, em Rolim de Moura – RO.">
+<meta name="theme-color" content="#c93a72">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#c93a72;--rosa-esc:#8c2150;--vinho:#4a1230;--blush:#fbeaf0;--pearl:#fffafb;--ink:#2b1a22;--mute:#76616b;--line:#efd5df;--ok:#167b66;--warn:#b5651d;--bad:#b3261e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1rem/1.6 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--pearl);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.12;color:var(--vinho)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:"Young Serif",Georgia,serif;font-size:1.15rem;color:var(--vinho);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font:600 1rem Figtree,sans-serif;cursor:pointer;text-decoration:none;background:var(--rosa);color:#fff;transition:background .15s}
+.btn:hover{background:var(--rosa-esc)}
+.btn.ghost{background:transparent;color:var(--rosa-esc);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{background:var(--blush)}
+.btn.wa{background:#1f7a52}.btn.wa:hover{background:#17603f}
+.btn.sm{padding:9px 16px;font-size:.92rem}
+
+/* hero */
+.hero{background:var(--blush);border-radius:0 0 40px 40px;padding:44px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5.6vw,4rem);margin-bottom:16px}
+.hero p.lead{font-size:1.12rem;color:var(--mute);max-width:44ch;margin-bottom:28px}
+form.find{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
+form.find input{flex:1 1 180px;min-width:0;border:2px solid var(--line);background:#fff;border-radius:999px;padding:13px 20px;font:600 1.05rem Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+form.find input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:#a58d98}
+form.find input:focus{border-color:var(--rosa);outline:none}
+.hint{margin-top:12px;font-size:.92rem;color:var(--mute)}
+
+/* ticket */
+.ticket-wrap{min-height:300px;display:flex;align-items:center;justify-content:center}
+.ticket{width:100%;max-width:380px;background:#fff;border-radius:22px;box-shadow:0 18px 40px -18px rgba(74,18,48,.35);overflow:hidden;transform:rotate(1.6deg)}
+.ticket.live{transform:none}
+.tk-top{padding:24px 26px 20px;background:var(--rosa);color:#fff}
+.tk-top small{display:block;opacity:.85;font-size:.88rem;margin-bottom:4px}
+.tk-top .big{font-family:"Young Serif",serif;font-size:2.1rem;line-height:1.1}
+.tk-cut{position:relative;border-top:2px dashed var(--line);margin:0 18px}
+.tk-cut::before,.tk-cut::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--blush)}
+.tk-cut::before{left:-30px}.tk-cut::after{right:-30px}
+.tk-body{padding:20px 26px 24px;display:grid;gap:12px}
+.row{display:flex;justify-content:space-between;gap:16px;font-size:.98rem}
+.row span:first-child{color:var(--mute)}.row span:last-child{font-weight:600;text-align:right}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.85rem;font-weight:600;background:var(--blush);color:var(--rosa-esc)}
+.tag.confirmado,.tag.concluido{background:#d9f0e8;color:var(--ok)}
+.tag.marcado{background:#fdecd6;color:var(--warn)}
+.tag.cancelado,.tag.faltou{background:#fbdcd9;color:var(--bad)}
+.tk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.msg{padding:26px;color:var(--mute);text-align:center}
+.msg b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+
+/* sections */
+section.blk{padding:72px 0 8px}
+section.blk h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:8px}
+section.blk .sub{color:var(--mute);margin-bottom:28px;max-width:58ch}
+.svc-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 18px;font:600 .95rem Figtree,sans-serif;color:var(--ink);cursor:pointer}
+.chip small{font-weight:400;color:var(--mute);margin-left:6px}
+.chip[aria-pressed=true]{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.chip[aria-pressed=true] small{color:#f1c9da}
+.days{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:20px;scrollbar-width:thin}
+.day{flex:0 0 auto;min-width:74px;border:2px solid var(--line);background:#fff;border-radius:18px;padding:10px 8px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink)}
+.day span{display:block;font-size:.8rem;color:var(--mute)}
+.day b{font-size:1.35rem;font-family:"Young Serif",serif;font-weight:400}
+.day[aria-pressed=true]{border-color:var(--rosa);background:var(--rosa);color:#fff}
+.day[aria-pressed=true] span{color:#fbd6e4}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;min-height:60px}
+.slot{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 0;font:600 1.05rem Figtree,sans-serif;color:var(--ink);text-align:center;text-decoration:none}
+.slot:hover{border-color:var(--rosa);background:var(--blush)}
+.empty{grid-column:1/-1;color:var(--mute);padding:12px 0}
+.note{margin-top:18px;font-size:.92rem;color:var(--mute)}
+
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid var(--vinho)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.price:nth-child(odd){margin-right:0}
+.price h3{font-size:1.15rem}.price small{display:block;color:var(--mute);font-size:.88rem;font-family:Figtree,sans-serif}
+.price b{font-size:1.2rem;color:var(--rosa-esc)}
+
+footer{margin-top:80px;background:var(--vinho);color:#f6d9e5;padding:44px 0}
+footer .wrap{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer h2{color:#fff;font-size:1.5rem;margin-bottom:6px}
+.demo{background:#fff3cd;color:#664d03;font-size:.85rem;text-align:center;padding:6px 12px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero{padding-bottom:56px}.ticket{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Modo demonstração: os horários abaixo são de exemplo. Teste o código DEMO.</div>
+
+<div class="hero">
+  <div class="wrap" style="display:block"><header class="top"><a class="brand" href="#">Leda Maria Manicure</a><a class="btn sm ghost" id="waTop" href="#">WhatsApp</a></header></div>
+  <div class="wrap">
+    <div>
+      <h1>Seu horário, sem precisar perguntar.</h1>
+      <p class="lead">Digite o código que a Leda enviou no WhatsApp e confira o dia, a hora e o serviço marcado.</p>
+      <form class="find" id="find">
+        <input id="code" type="text" inputmode="text" autocomplete="off" maxlength="12" placeholder="Seu código" aria-label="Código do agendamento">
+        <button class="btn" type="submit">Ver meu horário</button>
+      </form>
+      <p class="hint">Não recebeu o código? Peça pelo WhatsApp que ela manda de novo.</p>
+    </div>
+    <div class="ticket-wrap" id="out" aria-live="polite">
+      <div class="ticket" aria-hidden="true">
+        <div class="tk-top"><small>Exemplo de como fica</small><div class="big">Sábado, 14h00</div></div>
+        <div class="tk-cut"></div>
+        <div class="tk-body"><div class="row"><span>Serviço</span><span>Mão e pé</span></div><div class="row"><span>Situação</span><span><span class="tag confirmado">Confirmado</span></span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="blk" id="livres">
+    <h2>Horários livres</h2>
+    <p class="sub">Escolha o serviço e o dia. Ao tocar num horário, abrimos o WhatsApp com o pedido pronto para a Leda confirmar.</p>
+    <div class="svc-pick" id="svcPick" role="group" aria-label="Serviço"></div>
+    <div class="days" id="days" role="group" aria-label="Dia"></div>
+    <div class="slots" id="slots"></div>
+    <p class="note">O horário só fica reservado depois que a Leda confirmar pelo WhatsApp.</p>
+  </section>
+
+  <section class="blk" id="precos">
+    <h2>Serviços e valores</h2>
+    <p class="sub">Valores de referência. Alterações de design podem ter acréscimo.</p>
+    <div class="prices" id="prices"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>Leda Maria Manicure</h2><div id="loc"></div><div id="hrs"></div></div>
+    <a class="btn wa" id="waFoot" href="#">Chamar no WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO: edite só este bloco ===== */
+const CFG = {
+  nome: 'Leda Maria Manicure',
+  local: 'Rolim de Moura, Rondônia',
+  whats: '5569900000000',          // DDI+DDD+número, só dígitos
+  ini: '08:00', fim: '18:00', passo: 30, domingo: false, dias: 14,
+  servicos: [
+    {n:'Mão', p:35, d:60}, {n:'Pé', p:35, d:60}, {n:'Mão e pé', p:65, d:120},
+    {n:'Gel', p:80, d:90}, {n:'Alongamento', p:120, d:150}
+  ],
+  firebase: null   // cole aqui o firebaseConfig do seu projeto: {apiKey:'...', projectId:'...', appId:'...'}
+};
+/* ============================================= */
+
+const $ = id => document.getElementById(id);
+const WD = ['dom','seg','ter','qua','qui','sex','sáb'], WDL = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const MES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ST = {marcado:'Marcado', confirmado:'Confirmado', concluido:'Concluído', faltou:'Faltou', cancelado:'Cancelado'};
+const ds = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); };
+const tm = t => { const [h,m] = t.split(':').map(Number); return h*60+m; };
+const tt = m => String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const brl = n => 'R$ ' + n.toLocaleString('pt-BR');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa = txt => 'https://wa.me/' + CFG.whats + '?text=' + encodeURIComponent(txt);
+const fmtDia = s => { const d = pd(s); return WDL[d.getDay()] + ', ' + d.getDate() + ' de ' + MES[d.getMonth()]; };
+
+/* ---------- dados: Firebase ou demonstração ---------- */
+let db = null;
+const demo = !CFG.firebase;
+function loadScript(src){ return new Promise((ok, err) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = err; document.head.appendChild(s); }); }
+async function initData(){
+  if (demo) { $('demo').hidden = false; return; }
+  try {
+    const v = '10.12.2';
+    await loadScript('https://www.gstatic.com/firebasejs/'+v+'/firebase-app-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/'+v+'/firebase-firestore-compat.js');
+    firebase.initializeApp(CFG.firebase); db = firebase.firestore();
+  } catch (e) { db = null; }
+}
+const busyCache = {};
+async function getBusy(date){
+  if (busyCache[date]) return busyCache[date];
+  let slots = [];
+  if (demo) {
+    const n = pd(date).getDate();
+    slots = [{t: tt(tm('09:00') + (n%3)*60), d:60}, {t: tt(tm('14:00') + (n%2)*30), d:90}];
+  } else if (db) {
+    try { const s = await db.collection('ocupados').doc(date).get(); slots = s.exists ? (s.data().slots || []) : []; } catch (e) { slots = null; }
+  } else slots = null;
+  return busyCache[date] = slots === null ? null : slots.map(x => [tm(x.t), tm(x.t) + (+x.d || 60)]);
+}
+async function getAppt(code){
+  if (demo) {
+    if (code !== 'DEMO') return null;
+    const d = new Date(); d.setDate(d.getDate() + 2); if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+    return {nome:'Maria', data: ds(d), hora:'14:00', dur:120, servicos:'Mão e pé', status:'confirmado'};
+  }
+  if (!db) throw new Error('offline');
+  const s = await db.collection('agendamentos').doc(code).get();
+  return s.exists ? s.data() : null;
+}
+
+/* ---------- consulta pelo código ---------- */
+function ticket(a){
+  const st = a.status || 'marcado', fim = tt(tm(a.hora) + (+a.dur || 60));
+  const passou = pd(a.data) < new Date(new Date().setHours(0,0,0,0));
+  return `<div class="ticket live"><div class="tk-top"><small>${esc(a.nome ? 'Olá, ' + a.nome + '! Seu horário:' : 'Seu horário')}</small><div class="big">${esc(fmtDia(a.data))}, ${esc(a.hora.replace(':','h'))}</div></div>
+  <div class="tk-cut"></div><div class="tk-body">
+  <div class="row"><span>Serviço</span><span>${esc(a.servicos)}</span></div>
+  <div class="row"><span>Duração</span><span>até ${esc(fim.replace(':','h'))}</span></div>
+  <div class="row"><span>Situação</span><span><span class="tag ${esc(st)}">${esc(ST[st] || st)}</span></span></div>
+  ${passou || st === 'cancelado' ? '' : `<div class="tk-actions"><button class="btn sm" onclick="baixarIcs()">Salvar na agenda</button><a class="btn sm ghost" target="_blank" rel="noopener" href="${wa('Oi Leda! Preciso remarcar meu horário de ' + fmtDia(a.data) + ' às ' + a.hora + '.')}">Preciso remarcar</a></div>`}
+  </div></div>`;
+}
+let atual = null;
+$('find').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = $('code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!code) { $('code').focus(); return; }
+  $('out').innerHTML = '<div class="msg">Procurando…</div>';
+  try {
+    const a = await getAppt(code);
+    if (!a) $('out').innerHTML = '<div class="ticket live"><div class="msg"><b>Código não encontrado</b>Confira se digitou igual ao da mensagem ou peça um novo à Leda.</div></div>';
+    else { atual = a; $('out').innerHTML = ticket(a); }
+  } catch (err) {
+    $('out').innerHTML = '<div class="ticket live"><div class="msg"><b>Não deu para consultar agora</b>Verifique sua internet e tente de novo.</div></div>';
+  }
+});
+function baixarIcs(){
+  if (!atual) return;
+  const z = (d, h) => d.replace(/-/g,'') + 'T' + h.replace(':','') + '00';
+  const fim = tt(tm(atual.hora) + (+atual.dur || 60));
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Leda Maria Manicure//PT','BEGIN:VEVENT','UID:'+Date.now()+'@ledamaria','DTSTAMP:'+z(ds(new Date()),'00:00'),
+    'DTSTART:'+z(atual.data, atual.hora),'DTEND:'+z(atual.data, fim),'SUMMARY:Manicure: '+atual.servicos,'LOCATION:'+CFG.nome+', '+CFG.local,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'meu-horario.ics'; a.click();
+}
+
+/* ---------- horários livres ---------- */
+let svc = CFG.servicos[0], dia = null, diasLista = [];
+function montaServicos(){
+  $('svcPick').innerHTML = CFG.servicos.map((s,i) => `<button class="chip" data-i="${i}" aria-pressed="${s===svc}">${esc(s.n)}<small>${s.d>=60 ? (s.d/60).toString().replace('.',',')+'h' : s.d+'min'}</small></button>`).join('');
+  $('svcPick').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; svc = CFG.servicos[+b.dataset.i]; montaServicos(); mostraSlots(); };
+}
+function montaDias(){
+  const hoje = new Date(); diasLista = [];
+  for (let i = 0; diasLista.length < CFG.dias; i++) { const d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i); if (d.getDay() === 0 && !CFG.domingo) continue; diasLista.push(ds(d)); }
+  dia = dia || diasLista[0]; desenhaDias();
+  $('days').onclick = e => { const b = e.target.closest('.day'); if (!b) return; dia = b.dataset.d; desenhaDias(); mostraSlots(); };
+}
+function desenhaDias(){
+  $('days').innerHTML = diasLista.map(s => { const d = pd(s); return `<button class="day" data-d="${s}" aria-pressed="${s===dia}"><span>${WD[d.getDay()]}</span><b>${d.getDate()}</b></button>`; }).join('');
+}
+async function mostraSlots(){
+  const box = $('slots'); box.innerHTML = '<div class="empty">Carregando horários…</div>';
+  const busy = await getBusy(dia);
+  if (busy === null) { box.innerHTML = '<div class="empty">Não foi possível carregar os horários. Chame a Leda no WhatsApp.</div>'; return; }
+  const ini = tm(CFG.ini), fim = tm(CFG.fim), agora = new Date(), hoje = dia === ds(agora), min = agora.getHours()*60 + agora.getMinutes() + 60, out = [];
+  for (let t = ini; t + svc.d <= fim; t += CFG.passo) {
+    if (hoje && t < min) continue;
+    if (busy.some(([a,b]) => t < b && t + svc.d > a)) continue;
+    out.push(t);
+  }
+  box.innerHTML = out.length ? out.map(t => `<a class="slot" target="_blank" rel="noopener" href="${wa('Oi Leda! Gostaria de agendar '+svc.n+' em '+fmtDia(dia)+' às '+tt(t)+'. Está disponível?')}">${tt(t).replace(':','h')}</a>`).join('')
+    : '<div class="empty">Sem horários livres neste dia. Escolha outro dia ou chame a Leda no WhatsApp.</div>';
+}
+
+/* ---------- início ---------- */
+$('prices').innerHTML = CFG.servicos.map(s => `<div class="price"><div><h3>${esc(s.n)}</h3><small>${s.d>=60 ? Math.floor(s.d/60)+'h'+(s.d%60 ? String(s.d%60).padStart(2,'0') : '') : s.d+'min'}</small></div><b>${brl(s.p)}</b></div>`).join('');
+$('loc').textContent = CFG.local;
+$('hrs').textContent = 'Atendimento de segunda a sábado, das ' + CFG.ini.replace(':','h') + ' às ' + CFG.fim.replace(':','h');
+const oi = wa('Oi Leda! Vim pelo site.');
+$('waTop').href = $('waFoot').href = oi; $('waTop').target = $('waFoot').target = '_blank';
+const q = new URLSearchParams(location.search).get('c');
+(async () => { await initData(); montaServicos(); montaDias(); mostraSlots(); if (q) { $('code').value = q; $('find').requestSubmit(); } })();
+</script>
+</body>
+</html>
