@@ -479,6 +479,54 @@ section.blk.flash h2::after{content:"";position:absolute;left:0;bottom:-8px;heig
   }
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+// Código em quadradinhos → bolinhas → anel → ✓ ou X. Devolve uma função que encerra a animação
+function animarCodigo(box, code) {
+  if (!window.gsap) {
+    box.innerHTML = '<div class="msg">Procurando…</div>';
+    return async () => {};
+  }
+  const n = code.length, passo = Math.min(50, 330 / n), R = 48, S = 2 * Math.PI * R / n;
+  box.innerHTML = `<svg viewBox="-180 -75 360 150" style="width:100%;max-width:420px;display:block;margin:auto" role="img" aria-label="Verificando o código">
+    ${[...code].map((c, i) => `<g class="d"><rect x="${-passo * .42}" y="-26" width="${passo * .84}" height="52" rx="10" fill="#fff" stroke="#c93a72" stroke-width="2"/>
+      <text text-anchor="middle" dy=".35em" font-size="${Math.min(24, passo * .6)}" font-weight="700" fill="#4a1230">${c}</text></g>`).join('')}
+    <circle r="${R}" fill="none" stroke="#c93a72" stroke-linecap="round" opacity="0"/>
+    <path fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0"/></svg>`;
+  const g = [...box.querySelectorAll('.d')], anel = box.querySelector('circle'), risco = box.querySelector('path');
+  const m = {}, e = { giro: 0, traco: .01, largura: 18 };
+  const desenhar = () => g.forEach((el, i) => {
+    const a = i / n * 2 * Math.PI + Math.PI + e.giro, k = m[i], x0 = (i - (n - 1) / 2) * passo;
+    gsap.set(el, { x: x0 * (1 - k) + Math.cos(a) * R * k, y: Math.sin(a) * R * k });
+  });
+  const esticar = () => gsap.set(anel, { strokeDasharray: e.traco + ' ' + (S - e.traco), strokeWidth: e.largura });
+  g.forEach((el, i) => m[i] = 0); desenhar(); esticar();
+
+  const tl = gsap.timeline();
+  tl.to(box.querySelectorAll('text'), { opacity: 0, duration: .25 }, .4)
+    .to(box.querySelectorAll('rect'), { attr: { x: -9, y: -9, width: 18, height: 18, rx: 9 }, fill: '#c93a72', duration: .4, stagger: .03 }, .5)
+    .addLabel('roda');
+  g.forEach((el, i) => tl.to(m, { [i]: 1, duration: .8, ease: 'power2.inOut', onUpdate: desenhar }, 'roda+=' + (n - 1 - i) * .07));
+  tl.to(e, { giro: Math.PI * 2, duration: 1.8, ease: 'power1.inOut', onUpdate: desenhar }, 'roda')
+    .set(anel, { opacity: 1, rotation: 180, svgOrigin: '0 0' })
+    .set(g, { opacity: 0 })
+    .to(e, { traco: S * .75, largura: 11, duration: .6, onUpdate: esticar });
+  const gira = gsap.to(anel, { rotation: '+=360', duration: 1, ease: 'none', repeat: -1, paused: true });
+  tl.call(() => gira.play());
+
+  // ok = true (✓), false (X) ou null (falha de conexão: só termina)
+  return ok => new Promise(fim => tl.then(() => {
+    if (ok === null) { gira.kill(); return fim(); }
+    const cor = ok ? '#1f9d5a' : '#d6334a';
+    risco.setAttribute('d', ok ? 'M-30 2 L-9 23 L33 -22' : 'M-24 -24 L24 24 M24 -24 L-24 24');
+    const tam = risco.getTotalLength();
+    gsap.set(risco, { stroke: cor, strokeDasharray: tam, strokeDashoffset: tam, opacity: 1 });
+    gsap.timeline({ onComplete: () => { gira.kill(); setTimeout(fim, 700); } })
+      .to(anel, { stroke: cor, attr: { r: 0 }, opacity: 0, duration: .5, ease: 'back.in(1.5)' })
+      .to(risco, { strokeDashoffset: 0, duration: .5 }, '-=.15');
+  }));
+}
+</script>
 <script>
 /* ===== CONFIGURAÇÃO: edite só este bloco ===== */
 const CFG = {
@@ -568,12 +616,15 @@ $('find').addEventListener('submit', async e => {
   e.preventDefault();
   const code = $('code').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!code) { $('code').focus(); return; }
-  $('out').innerHTML = '<div class="msg">Procurando…</div>';
+  const encerrar = animarCodigo($('out'), code);
+  $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   try {
     const a = await getAppt(code);
+    await encerrar(!!a);
     if (!a) $('out').innerHTML = '<div class="ticket live"><div class="msg"><b>Código não encontrado</b>Confira se digitou igual ao da mensagem ou peça um novo à Leda.</div></div>';
     else { atual = a; $('out').innerHTML = ticket(a); }
   } catch (err) {
+    await encerrar(null);
     $('out').innerHTML = '<div class="ticket live"><div class="msg"><b>Não deu para consultar agora</b>Verifique sua internet e tente de novo.</div></div>';
   }
 });
@@ -662,6 +713,53 @@ function atualizaRelogio(){
 setInterval(atualizaRelogio, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) atualizaRelogio(); });
 (async () => { await initData(); await carregaServicos(); montaPrecos(); revealScan(); montaServicos(); montaDias(); watchDia(dia); if (q) { $('code').value = q; $('find').requestSubmit(); } })();
+</script>
+<!-- Efeitos extras: Splitting, anime.js e Motion -->
+<style>
+  h1 .word,h2 .word,h1 .char,h2 .char{display:inline-block}
+  .grad .char{background:linear-gradient(120deg,var(--rosa),var(--violeta));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .barra-scroll{position:fixed;left:0;top:0;height:4px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--rosa),var(--violeta))}
+  .price b{display:inline-block}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/splitting@1.1.0/dist/splitting.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@4.1.3/lib/anime.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+<script>
+(() => {
+  // Se uma biblioteca não carregar, ou o aparelho pedir menos movimento, o site fica como antes
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.Splitting || !window.anime || !window.Motion) return;
+  const { animate, stagger } = anime;
+
+  // Splitting separa as letras, anime.js anima
+  const entrar = (el, atraso = 0) => animate(el.querySelectorAll('.char'),
+    { opacity: [0, 1], translateY: ['0.8em', '0em'], rotate: [12, 0], delay: stagger(28, { start: atraso }), duration: 700, ease: 'outBack' });
+
+  document.querySelectorAll('.hero h1, section.blk h2').forEach(titulo => {
+    Splitting({ target: titulo, by: 'chars' });
+    const letras = titulo.querySelectorAll('.char');
+    letras.forEach(c => c.style.opacity = 0);
+    const parar = Motion.inView(titulo, () => { entrar(titulo, titulo.tagName === 'H1' ? 1400 : 100); parar(); });
+  });
+
+  // anime.js: horários entram em sequência sempre que a lista muda
+  const horarios = document.getElementById('slots');
+  const cascata = () => {
+    const itens = [...horarios.querySelectorAll('.slot')];
+    if (!itens.length) return;
+    itens.forEach(i => i.style.animation = 'none');
+    animate(itens, { opacity: [0, 1], scale: [0.6, 1], delay: stagger(45), duration: 450, ease: 'outBack' });
+  };
+  new MutationObserver(cascata).observe(horarios, { childList: true, subtree: true });
+
+  // Motion: barra de leitura, preços com mola e botões que afundam ao tocar
+  const barra = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'barra-scroll' }));
+  Motion.scroll(p => barra.style.transform = `scaleX(${p})`);
+  Motion.inView('.price', card => { Motion.animate(card.querySelector('b'), { scale: [0.3, 1] }, { type: 'spring', bounce: 0.6, delay: 0.25 }); });
+  Motion.press('.btn', botao => {
+    Motion.animate(botao, { scale: 0.93 }, { duration: 0.1 });
+    return () => Motion.animate(botao, { scale: 1 }, { type: 'spring', bounce: 0.6 });
+  });
+})();
 </script>
 </body>
 </html>
